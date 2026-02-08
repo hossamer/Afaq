@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محوّل الوحدات الفيزيائية - النظام الدولي SI</title>
+    <meta name="description" content="موقع تعليمي لتحويل الوحدات الفيزيائية بناءً على النظام الدولي SI للطلاب والمهتمين بالفيزياء">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h1>محوّل الوحدات <span>SI</span></h1>
+            </div>
+            <p class="tagline">النظام الدولي للوحدات</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Intro Section -->
+            <section class="intro-section">
+                <div class="intro-card">
+                    <div class="intro-icon">⚛️</div>
+                    <h2>تحويل سهل وسريع</h2>
+                    <p>حوّل بين الوحدات الفيزيائية الأساسية السبعة ومضاعفاتها وأجزائها بضغطة زر واحدة</p>
+                </div>
+            </section>
+
+            <!-- Converter Section -->
+            <section class="converter-section">
+                <div class="converter-card">
+                    <!-- Quantity Selection -->
+                    <div class="form-group">
+                        <label for="quantity-select">اختر الكمية الفيزيائية</label>
+                        <div class="select-wrapper">
+                            <select id="quantity-select">
+                                <option value="">-- اختر الكمية --</option>
+                            </select>
+                            <div class="select-arrow">▼</div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity Info Display -->
+                    <div id="quantity-info" class="quantity-info hidden">
+                        <div class="quantity-badge">
+                            <span id="quantity-symbol" class="symbol"></span>
+                            <span id="quantity-unit" class="unit-name"></span>
+                        </div>
+                    </div>
+
+                    <!-- Conversion Area -->
+                    <div id="conversion-area" class="conversion-area hidden">
+                        <div class="conversion-grid">
+                            <!-- From Unit -->
+                            <div class="conversion-block from-block">
+                                <label>من</label>
+                                <div class="input-group">
+                                    <input type="number" id="from-value" placeholder="أدخل القيمة" step="any">
+                                </div>
+                                <div class="select-wrapper">
+                                    <select id="from-prefix">
+                                        <!-- Prefixes will be populated by JS -->
+                                    </select>
+                                    <div class="select-arrow">▼</div>
+                                </div>
+                            </div>
+
+                            <!-- Swap Button -->
+                            <button id="swap-btn" class="swap-btn" title="تبديل الوحدات">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M7 16l-4-4 4-4"/>
+                                    <path d="M17 8l4 4-4 4"/>
+                                    <path d="M3 12h18"/>
+                                </svg>
+                            </button>
+
+                            <!-- To Unit -->
+                            <div class="conversion-block to-block">
+                                <label>إلى</label>
+                                <div class="input-group">
+                                    <input type="text" id="to-value" readonly placeholder="النتيجة">
+                                </div>
+                                <div class="select-wrapper">
+                                    <select id="to-prefix">
+                                        <!-- Prefixes will be populated by JS -->
+                                    </select>
+                                    <div class="select-arrow">▼</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Formula Display -->
+                        <div id="formula-display" class="formula-display hidden">
+                            <div class="formula-title">صيغة التحويل</div>
+                            <div id="formula-content" class="formula-content"></div>
+                        </div>
+
+                        <!-- Convert Button -->
+                        <button id="convert-btn" class="convert-btn">
+                            <span>تحويل</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14"/>
+                                <path d="M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prefixes Reference Table -->
+            <section class="reference-section">
+                <h2 class="section-title">
+                    <span class="title-icon">📊</span>
+                    جدول البادئات SI
+                </h2>
+                <div class="table-container">
+                    <table class="prefixes-table">
+                        <thead>
+                            <tr>
+                                <th>البادئة</th>
+                                <th>الرمز</th>
+                                <th>المعامل</th>
+                                <th>القيمة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prefixes-table-body">
+                            <!-- Will be populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SI Units Reference -->
+            <section class="units-section">
+                <h2 class="section-title">
+                    <span class="title-icon">📐</span>
+                    الوحدات الأساسية السبعة
+                </h2>
+                <div class="units-grid" id="units-grid">
+                    <!-- Will be populated by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>محوّل الوحدات الفيزيائية - النظام الدولي SI</p>
+            <p class="copyright">مصمم لمساعدة الطلاب في دراسة الفيزياء ⚡</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
